@@ -1,4 +1,4 @@
-name: Build Xiaomi Redmi 8 (AOSP Based A15) (Kernel 4.19)
+name: Build Xiaomi Redmi 9 (AOSP Based A17) (Kernel 4.19)
 
 on:
   workflow_call:
@@ -6,14 +6,14 @@ on:
 
 env:
   # Device env
-  DEVICE_NAME : "redmi_8"
-  DEVICE_CODENAME : "olive"
+  DEVICE_NAME : "redmi_9"
+  DEVICE_CODENAME : "lancelot"
 
   CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
   EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
-  KERNEL_SOURCE : "https://github.com/JackA1ltman/android_kernel_xiaomi_sdm439-4.19.git"
-  KERNEL_BRANCH : "ksu-next"
+  KERNEL_SOURCE : "https://github.com/LineageOS/android_kernel_xiaomi_mt6768"
+  KERNEL_BRANCH : "lineage-24.0"
 
   CLANG_SOURCE : "https://github.com/kdrag0n/proton-clang.git"
   CLANG_BRANCH : "master"
@@ -25,7 +25,7 @@ env:
   GCC_32_BRANCH : ""
 
   DEFCONFIG_SOURCE: ""
-  DEFCONFIG_NAME : "vendor/msm8937-perf_defconfig"
+  DEFCONFIG_NAME : "vendor/mt6768_defconfig"
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
@@ -85,13 +85,13 @@ env:
   SKIP_PATCH: "true" # Ignore errors found in Patch Debugger.
 
   BUILD_OTHER_CONFIG: "true" # Merge config files.
-  MERGE_CONFIG_FILES: "vendor/xiaomi-sdm439.config"
+  MERGE_CONFIG_FILES: "vendor/lancelot.config"
 
   FREE_MORE_SPACE: "false" # if u want get more space, enabled it.
 
 jobs:
   build-kernel:
-    name: Xiaomi Redmi 8 (AOSP Based A15) (Kernel 4.19)
+    name: Xiaomi Redmi 9 (AOSP Based A17) (Kernel 4.19)
     runs-on: ubuntu-24.04 # u can changed to ubuntu 22.04, and need container set ubuntu-24.04
     container: ubuntu:focal # if u need use arch linux -> archlinux/archlinux:latest or ubuntu 20.04 -> ubuntu:focal
     env:
