@@ -1,4 +1,4 @@
-name: Build Xiaomi Redmi Note 7 (AOSP Based A15)
+name: Build Xiaomi Redmi 9 (AOSP Based A17)
 
 on:
   workflow_call:
@@ -6,14 +6,14 @@ on:
 
 env:
   # Device env
-  DEVICE_NAME : "redmi_note7"
-  DEVICE_CODENAME : "lavender"
+  DEVICE_NAME : "redmi_9"
+  DEVICE_CODENAME : "lancelot"
 
   CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
   EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
-  KERNEL_SOURCE : "https://github.com/pix106/android_kernel_xiaomi_southwest-4.19.git"
-  KERNEL_BRANCH : "main-dynamic-3.18.0"
+  KERNEL_SOURCE : "https://github.com/LineageOS/android_kernel_xiaomi_mt6768"
+  KERNEL_BRANCH : "lineage-24.0"
 
   CLANG_SOURCE : "https://github.com/llvm/llvm-project/releases/download/llvmorg-19.1.7/LLVM-19.1.7-Linux-X64.tar.xz"
   CLANG_BRANCH : ""
@@ -25,7 +25,7 @@ env:
   GCC_32_BRANCH : "android12L-release"
 
   DEFCONFIG_SOURCE: ""
-  DEFCONFIG_NAME : "lavender_defconfig"
+  DEFCONFIG_NAME : "vendor/mt6768_defconfig"
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
@@ -84,15 +84,15 @@ env:
   BUILD_DEBUGGER: "false" # Output build errors.
   SKIP_PATCH: "true" # Ignore errors found in Patch Debugger.
 
-  BUILD_OTHER_CONFIG: "false" # Merge config files.
-  MERGE_CONFIG_FILES: ""
+  BUILD_OTHER_CONFIG: "true" # Merge config files.
+  MERGE_CONFIG_FILES: "vendor/lancelot.config"
 
   FREE_MORE_SPACE: "false" # if u want get more space, enabled it.
   PREFER_THINLTO: "true" # Prefer ThinLTO over Full LTO when supported (skips non-LTO/unsupported kernels).
 
 jobs:
   build-kernel:
-    name: Xiaomi Redmi Note 7 (AOSP Based A15)
+    name: Xiaomi Redmi 9 (AOSP Based A17)
     runs-on: ubuntu-24.04 # u can changed to ubuntu 22.04, and need container set ubuntu-24.04
     # container: ubuntu:focal # if u need use arch linux -> archlinux/archlinux:latest or ubuntu 20.04 -> ubuntu:focal
     env:
