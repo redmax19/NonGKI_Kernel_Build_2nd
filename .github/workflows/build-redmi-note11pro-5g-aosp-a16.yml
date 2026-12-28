@@ -38,8 +38,8 @@ env:
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
 
-  AK3_SOURCE : "https://github.com/dereference23/AnyKernel3.git"
-  AK3_BRANCH : "veux"
+  AK3_SOURCE : "https://github.com/redmax19/AnyKernel3.git"
+  AK3_BRANCH : "main"
 
   BOOT_SOURCE : ""
 
