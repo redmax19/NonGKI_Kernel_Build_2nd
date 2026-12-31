@@ -15,14 +15,14 @@ env:
   KERNEL_SOURCE : "https://github.com/redmax19/android_kernel_sm6225"
   KERNEL_BRANCH : "lineage-24.0"
 
-  CLANG_SOURCE : "https://github.com/redmax19/files/releases/download/1/clang-r614150.tar.gz"
+  CLANG_SOURCE : "https://github.com/redmax19/files/releases/download/1/clang-r639965.tar.gz"
   CLANG_BRANCH : ""
 
   GCC_GNU : false
-  GCC_64_SOURCE : "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9.git"
-  GCC_64_BRANCH : "android12L-release"
-  GCC_32_SOURCE : "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9.git"
-  GCC_32_BRANCH : "android12L-release"
+  GCC_64_SOURCE : ""
+  GCC_64_BRANCH : ""
+  GCC_32_SOURCE : ""
+  GCC_32_BRANCH : ""
 
   DEFCONFIG_SOURCE: ""
   DEFCONFIG_NAME : "guamp_defconfig"
