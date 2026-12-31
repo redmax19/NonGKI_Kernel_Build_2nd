@@ -9,8 +9,8 @@ env:
   DEVICE_NAME : "moto_g(9)play"
   DEVICE_CODENAME : "guamp"
 
-  CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
-  EXTRA_CMDS : "LD=ld.lld"
+  CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu-"
+  EXTRA_CMDS : "LLVM=1 LLVM_IAS=1"
 
   KERNEL_SOURCE : "https://github.com/redmax19/android_kernel_sm6225"
   KERNEL_BRANCH : "lineage-24.0"
