@@ -149,7 +149,7 @@ runs:
               make O=out ARCH="$KERNEL_ARCH" ${{ env.CUSTOM_CMDS }} ${{ env.EXTRA_CMDS }} headers
             fi
             # shellcheck disable=SC2086
-            make -j"$(nproc --all)" CC="ccache clang" ${{ env.CUSTOM_CMDS }} ${{ env.EXTRA_CMDS }} O=out ARCH="$KERNEL_ARCH" 2>&1 | tee error.log
+            make -j"$(nproc --all)" CC="ccache clang" ${{ env.CUSTOM_CMDS }} ${{ env.EXTRA_CMDS }} O=out ARCH="$KERNEL_ARCH" Image 2>&1 | tee error.log
           else
             echo "===================="
             echo "=Execute GCC Build ="
